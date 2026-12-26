@@ -2,19 +2,16 @@
 
 ## Projeto
 
-**Neon Escape — Fuga da Cidade**  
-Disciplina: Computação Gráfica  
-Tecnologia: Python 3 + Pygame
+**Neon Escape 2.0 — Fuga da Cidade**  
+Tecnologia: Python 3 + Pygame 2.6.1
 
 ## Autoria do projeto
 
-**Pedro Henrique Chaves Queiroga Santos** — concepção, implementação, documentação, testes e apresentação, quando realizado individualmente.
-
-> Se houver outros integrantes, substituir a linha acima pelos nomes e responsabilidades reais.
+**Pedro Henrique Chaves Queiroga Santos** — concepção, implementação, testes, documentação e apresentação.
 
 ## Código e recursos próprios
 
-O protótipo utiliza primitivas geométricas e elementos gráficos desenhados por código com Pygame. Não foram incorporadas imagens, músicas ou efeitos sonoros externos ao pacote.
+Todos os elementos gráficos são desenhados por código com primitivas geométricas do Pygame (`Surface`, `Rect`, `Vector2`, polígonos e círculos). Todos os **17 efeitos sonoros** (`audio.py`) são sintetizados proceduralmente em memória usando biblioteca padrão (`array`, `math`) e `pygame.mixer.Sound`. **Não foram incorporadas imagens, músicas ou efeitos sonoros de terceiros.**
 
 ## Referências técnicas estudadas
 
@@ -23,18 +20,14 @@ O protótipo utiliza primitivas geométricas e elementos gráficos desenhados po
 - Pygame Simple Examples — https://github.com/Leonardpepa/pygame-simple-examples
 - Python Games Collection — https://github.com/veddegre/python-games-collection
 
-As referências acima são fontes de estudo e não devem ser apresentadas como autoria do código final.
+As referências acima são fontes de estudo e não representam autoria do código final.
 
-## Ferramenta de IA
+## Uso transparente de ferramentas de IA
 
-**Ferramenta:** ChatGPT, da OpenAI.
-
-**Finalidade:** apoio à concepção do jogo, organização modular, geração/revisão de código Python/Pygame, documentação, identificação de erros e preparação da apresentação.
-
-**Partes afetadas:** estrutura inicial dos módulos, mecânicas de jogo, interface, documentação e revisão de código.
-
-**Validação:** o código foi revisado módulo a módulo e deve ser executado no ambiente da equipe. Os testes funcionais descritos em `TESTES.md` devem ser realizados antes da entrega. A equipe é responsável por compreender e explicar o código apresentado.
+- **Ferramentas utilizadas:** ChatGPT (OpenAI) na versão inicial v1.0 e assistente de código **Antigravity** na evolução para a versão 2.0.
+- **Finalidade:** apoio à arquitetura modular, revisão e refatoração de código Python/Pygame, implementação de sistemas (áudio procedural, persistência, conquistas, testes headless e CI), geração de mídia real do motor e redação da documentação técnica.
+- **Validação:** todo código foi verificado com `compileall`, testado com a suíte automatizada (`tests/test_neon_escape.py` — 10/10 testes aprovados) e conferido visualmente por capturas reais em `docs/assets/screenshots/`.
 
 ## Licenças
 
-A documentação do Pygame e os repositórios indicados no enunciado devem ser tratados de acordo com suas respectivas licenças e termos. Nenhum recurso gráfico ou sonoro externo foi incorporado ao pacote final.
+A documentação do Pygame e os repositórios de estudo devem ser tratados conforme suas respectivas licenças e termos.

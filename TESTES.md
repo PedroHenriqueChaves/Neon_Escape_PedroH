@@ -1,45 +1,46 @@
-# Plano de testes — Neon Escape
+# Plano e Registro de Testes — Neon Escape 2.0
 
-Este documento registra os testes necessários para a versão de entrega. Os itens devem ser marcados após a execução no computador da equipe.
+Este documento combina os testes funcionais da entrega com os resultados reais da suíte automatizada executada em **Python 3.12.10 + Pygame 2.6.1** (modo headless).
 
-## Testes funcionais
+## Testes Automatizados Executados
+
+Comando:
+```bash
+python -m unittest discover -s tests -v
+```
+Resultado: **`Ran 10 tests in 0.903s — OK`**
+
+| ID | Caso de Teste | Resultado |
+| --- | --- | :---: |
+| A01 | `test_initial_state_and_menu_navigation` | OK |
+| A02 | `test_player_bounds_dash_emp_and_shield` | OK |
+| A03 | `test_collectibles_and_combo_scaling` | OK |
+| A04 | `test_emp_neutralizes_nearby_enemy` | OK |
+| A05 | `test_boss_spawn_and_defeat_reward` | OK |
+| A06 | `test_victory_and_game_over_states` | OK |
+| A07 | `test_pause_and_settings_persistence` | OK |
+| A08 | `test_corrupted_save_falls_back_safely` | OK |
+| A09 | `test_achievements_and_enemy_archetypes` | OK |
+| A10 | `test_all_screens_render_without_error` | OK |
+
+## Testes Funcionais (Checklist Manual Interativo)
 
 | ID | Teste | Resultado esperado | Status |
-|---|---|---|---|
-| T01 | Abrir `main.py` | Janela 1000x650 inicia sem erro | Pendente de execução final |
-| T02 | ENTER no menu | Inicia uma partida | Pendente de execução final |
-| T03 | I no menu | Abre instruções | Pendente de execução final |
-| T04 | WASD/setas | Jogador se movimenta | Pendente de execução final |
-| T05 | Limite da tela | Jogador não sai da área jogável | Pendente de execução final |
-| T06 | Coletar núcleo verde | +100 pontos e energia recuperada | Pendente de execução final |
-| T07 | Coletar núcleo amarelo | +250 pontos | Pendente de execução final |
-| T08 | Colidir com drone | Perde vida/energia e retorna ao centro | Pendente de execução final |
-| T09 | Invulnerabilidade | Colisões imediatas não descontam vidas repetidamente | Pendente de execução final |
-| T10 | Energia/vidas em zero | Estado Game Over | Pendente de execução final |
-| T11 | 1000 pontos | Estado Vitória | Pendente de execução final |
-| T12 | 60 segundos | Estado Vitória | Pendente de execução final |
-| T13 | A cada 15 s | Fase aumenta e dificuldade cresce | Pendente de execução final |
-| T14 | ESC durante jogo | Pausa | Pendente de execução final |
-| T15 | ESC na pausa | Retorna ao jogo | Pendente de execução final |
-| T16 | M na pausa | Retorna ao menu | Pendente de execução final |
-| T17 | ENTER em Vitória/Game Over | Reinicia partida | Pendente de execução final |
-| T18 | ESC em Vitória/Game Over | Volta ao menu | Pendente de execução final |
-| T19 | X da janela | Encerra o programa | Pendente de execução final |
+| --- | --- | --- | --- |
+| T01 | Abrir `main.py` | Janela 1000×650 inicia sem erro | Validado via headless; confirmar janela local |
+| T02 | ENTER no menu | Inicia uma partida | OK (A01/A06) |
+| T03 | I no menu | Abre instruções | OK (A01) |
+| T04 | WASD/setas | Jogador se movimenta | OK (A02) |
+| T05 | Limite da tela | Jogador permanece dentro de `ARENA_RECT` | OK (A02) |
+| T06 | Coletar núcleo verde | +energia e +pontos escalados por combo | OK (A03) |
+| T07 | Coletar núcleo bônus/escudo/sobrecarga | Aplica efeito e incrementa combo | OK (A03) |
+| T08 | Dash (`ESPAÇO`/`SHIFT`) e EMP (`E`/`Q`) | Consome energia, ativa cooldown e efeitos | OK (A02/A04) |
+| T09 | Colidir com drone | Bloqueia com escudo ou desconta vida/energia com invulnerabilidade | OK (A02) |
+| T10 | Drone Colosso (Chefe) | Recebe dano, é derrotado e concede +500 pts | OK (A05) |
+| T11 | Vitória (1500 pts ou 75s) | Abre tela de Vitória e persiste recorde | OK (A06) |
+| T12 | Game Over (vidas/energia zeradas) | Abre tela de Game Over e permite reinício | OK (A06) |
+| T13 | Pausa e Configurações | Pausa, altera qualidade/acessibilidade e salva JSON | OK (A07) |
+| T14 | Conquistas e Estatísticas | Renderizam e salvam progresso sem erro | OK (A09/A10) |
+| T15 | Áudio procedural interativo | Conferir timbre e volume em hardware real | Pendente de validação manual |
 
-## Teste de reprodução
-
-1. Usar Python 3.11 em uma instalação limpa.
-2. Criar/ativar um ambiente virtual.
-3. Executar `python -m pip install -r requirements.txt`.
-4. Executar `python main.py`.
-5. Registrar o resultado e, se possível, capturar uma tela da execução.
-
-## Teste de código
-
-O pacote final deve passar por:
-
-```bash
-python -m compileall .
-```
-
-Isso verifica a sintaxe dos módulos Python. A execução gráfica precisa ser validada em uma máquina com Pygame instalado.
+Para detalhes completos da estratégia de testes, veja [docs/TESTING.md](docs/TESTING.md).

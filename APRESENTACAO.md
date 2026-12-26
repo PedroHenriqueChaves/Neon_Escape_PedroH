@@ -1,121 +1,55 @@
-# Apresentação — Neon Escape
+# Apresentação — Neon Escape 2.0
 
-Roteiro de 16 slides para 10–15 minutos.
+Roteiro atualizado para apresentação técnica e demonstração de portfólio.
 
-## Slide 1 — NEON ESCAPE
-- Projeto Avaliativo — Computação Gráfica
-- Jogo 2D de arcade/sobrevivência
-- Python 3 + Pygame
-- Coletar energia, evitar drones e sobreviver.
+## Slide 1 — NEON ESCAPE 2.0
+- Jogo 2D de arcade e sobrevivência em Python 3 + Pygame 2.6.1.
+- Zero assets externos: gráficos e áudio 100% gerados por código.
+- Evoluído de projeto acadêmico de Computação Gráfica para portfólio de engenharia de software.
 
 ## Slide 2 — Conceito e objetivo
-- Cidade futurista com identidade visual neon.
-- O jogador controla uma unidade de fuga.
-- Vitória: 1000 pontos OU 60 segundos.
-- Derrota: 0 vidas ou 0 energia.
+- Cidade futurista com identidade visual neon de alto contraste.
+- Vitória: atingir **1.500 pontos** OU sobreviver por **75 segundos**.
+- Derrota: vidas ou energia em zero.
 
-## Slide 3 — Regras da partida
-- Núcleo verde: +100 pontos e recuperação de energia.
-- Núcleo amarelo: +250 pontos.
-- Drone vermelho: causa dano e consome uma vida.
-- Após dano: 1,2 s de invulnerabilidade.
-- Dificuldade aumenta a cada 15 segundos.
+## Slide 3 — Gameplay e habilidades
+- **Dash (`ESPAÇO`/`SHIFT`):** impulso com rastro e invulnerabilidade breve.
+- **Pulso EMP (`E`/`Q`):** neutraliza drones próximos, limpa projéteis e fere o chefe.
+- **Escudo temporário** e **Sobrecarga** (zera cooldowns).
+- Sistema de combo multiplicador (`x1` a `x5`).
 
-## Slide 4 — Controles e estados
-- WASD/setas: movimentação.
-- ENTER: iniciar/reiniciar.
-- I: instruções.
-- ESC: pausa durante a partida.
-- M: menu durante a pausa.
-- Estados: menu, instruções, jogo, pausa, Game Over e vitória.
+## Slide 4 — Inimigos e Chefe
+- Perseguidor (`chaser`), Sentinela Orbital (`orbiter`), Investidor (`dasher` com telegraph) e Interceptador preditivo (`interceptor`).
+- **Drone Colosso:** chefe periódico com barra de vida, disparos radiais e recompensa de `+500 pts`.
 
-## Slide 5 — Ciclo principal
-- Leitura dos eventos.
-- Atualização por delta time.
-- Atualização de jogador, inimigos, coletáveis e partículas.
-- Detecção e resposta das colisões.
-- Renderização das camadas e HUD.
-- Controle de 60 FPS.
+## Slide 5 — Arquitetura modular
+- `main.py` — loop principal com clamp de `dt`.
+- `game.py` — máquina de 9 estados e orquestração.
+- `player.py`, `enemy.py`, `collectible.py` — entidades.
+- `particles.py` — partículas, ondas de choque e textos flutuantes.
+- `ui.py` — 9 telas completas, HUD e toasts.
+- `audio.py` — síntese PCM procedural (17 SFX).
+- `storage.py` — persistência JSON atômica.
+- `achievements.py` — 10 conquistas.
+- `settings.py` — constantes centralizadas.
 
-## Slide 6 — Arquitetura do código
-- main.py — janela e loop principal.
-- game.py — estados, regras, progressão, colisões e cena.
-- player.py — movimento, energia, vidas, pontuação e animação.
-- enemy.py — drones.
-- collectible.py — itens.
-- particles.py — partículas.
-- ui.py — interface.
-- settings.py — constantes.
+## Slide 6 — Técnicas de Computação Gráfica
+- Primitivas 2D e rotação vetorial da nave.
+- Composição em 3 camadas com paralaxe (estrelas, prédios, grade).
+- Glow `SRCALPHA` configurável (`BAIXA`/`MEDIA`/`ALTA`).
+- Pool limitado de partículas com arrasto exponencial por `delta time`.
+- Acessibilidade: redução de flashes e tremor de tela.
 
-## Slide 7 — Técnicas de Computação Gráfica
-- Primitivas 2D.
-- Transformação de escala no jogador.
-- Animação baseada em tempo.
-- Composição por camadas.
-- Paralaxe simples.
-- Sistema de partículas.
-- Coordenadas e pygame.Rect.
-- HUD e composição visual.
+## Slide 7 — Qualidade, testes e CI
+- Suíte headless `tests/test_neon_escape.py`: **10/10 testes aprovados em 0.903s**.
+- Pipeline GitHub Actions (`.github/workflows/ci.yml`) em Python 3.11 e 3.12.
+- 16 screenshots reais e GIF real de gameplay gerados por `scripts/capture_media.py`.
 
-## Slide 8 — Colisões e resposta
-- Áreas espaciais representadas por pygame.Rect.
-- Detecção com rect.colliderect().
-- Coleta: soma pontos e altera energia.
-- Drone: reduz vida/energia e reposiciona o jogador.
-- Invulnerabilidade temporária.
-- clamp_ip() mantém o jogador na área jogável.
+## Slide 8 — Documentação e Portfólio
+- `README.md` como landing page profissional.
+- Pasta `docs/` com 11 documentos técnicos e **7 diagramas Mermaid**.
+- `EVOLUCAO.md`, `TESTES.md` e `CREDITOS.md` transparentes e alinhados ao código real.
 
-## Slide 9 — Progressão
-- Fase aumenta a cada 15 segundos.
-- Até 8 fases.
-- Intervalo de surgimento dos inimigos diminui.
-- Limite de inimigos aumenta.
-- Velocidade dos drones cresce.
-- O objetivo central permanece simples.
-
-## Slide 10 — Interface e experiência
-- Menu inicial.
-- Tela de instruções.
-- HUD com pontos, vidas, fase, tempo e energia.
-- Partículas como feedback visual.
-- Pausa, vitória e Game Over.
-- Identidade visual neon consistente.
-
-## Slide 11 — Testes e estabilidade
-- TESTES.md contém o plano de testes.
-- Movimento, limites, coleta e colisões.
-- Game Over, vitória, pausa, reinício e encerramento.
-- Sintaxe verificada com python -m compileall.
-- Execução gráfica final deve ser validada no computador da equipe.
-
-## Slide 12 — Evolução
-- Marco 1 — concepção.
-- Marco 2 — protótipo jogável.
-- Marco 3 — versão intermediária.
-- Marco 4 — versão final.
-- Inserir somente capturas históricas reais, se disponíveis.
-
-## Slide 13 — Autoria, fontes e IA
-- Projeto organizado para a disciplina.
-- Referências: Pygame e repositórios indicados no enunciado.
-- Recursos visuais desenhados por código; sem mídia externa incorporada.
-- ChatGPT: apoio em concepção, código, revisão, documentação e depuração.
-- Resultado deve ser validado e compreendido pela equipe.
-
-## Slide 14 — Demonstração
-- Abrir o jogo.
-- Mostrar menu e instruções.
-- Iniciar.
-- Movimentar e coletar.
-- Demonstrar inimigos e colisão.
-- Mostrar progressão.
-- Pausar.
-- Mostrar vitória/Game Over.
-- Reiniciar.
-
-## Slide 15 — Conclusão e checklist
-- Jogo 2D funcional em Python + Pygame.
-- Estados, controles, colisões, HUD e progressão implementados.
-- Múltiplas técnicas gráficas.
-- README, requirements, créditos, evolução e testes incluídos.
-- Antes da entrega: executar, preencher testes, inserir capturas reais, gravar vídeo e fazer backup.
+## Slide 9 — Desenvolvedor
+- **Pedro Henrique Chaves Queiroga Santos**
+- GitHub: https://github.com/PedroHenriqueChaves
